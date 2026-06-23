@@ -9,8 +9,8 @@ import DamageCalcSection from './DamageCalcSection';
 import HeMingSection from './HeMingSection';
 import ReforgeSection from './ReforgeSection';
 
-export default function HomePage() {
-  const [activeTab, setActiveTab] = useState('damage');
+export function HomePage({ defaultTab = 'damage' }: { defaultTab?: string } = {}) {
+  const [activeTab, setActiveTab] = useState(defaultTab);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
@@ -109,3 +109,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+export default HomePage;
